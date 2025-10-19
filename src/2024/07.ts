@@ -1,6 +1,7 @@
 import input from "$input/2024/07.txt";
 import { register } from "$lib/aoc";
 
+// Use inverse operations to reduce the amount of calls needed
 function evaluate(test: number, numbers: number[], concat: boolean) {
 	if (!numbers.length) return !test;
 

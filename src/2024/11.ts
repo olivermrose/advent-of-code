@@ -2,15 +2,13 @@ import input from "$input/2024/11.txt";
 import { register } from "$lib/aoc";
 import { divmod } from "$lib/math";
 
-import { countBy } from "c8n";
+import { countBy, sum } from "c8n";
 
 export default function day11() {
 	const initial = countBy(input.split(" ").map(Number), (n) => n);
 
 	function blink(blinks: number, stones = initial) {
-		if (!blinks) {
-			return stones.values().reduce((total, val) => total + val);
-		}
+		if (!blinks) return sum(stones.values())
 
 		const next = new Map<number, number>();
 		const incr = (key: number, by: number) => (next.get(key) ?? 0) + by;
