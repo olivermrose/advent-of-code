@@ -62,7 +62,7 @@ async function run(day: string) {
 		if (isNodeError(error) && error.code === "ERR_MODULE_NOT_FOUND") {
 			console.error(`${year}, Day ${day} does not exist`);
 		} else {
-			throw error;
+			throw new Error(`Error solving ${year}, Day ${day}`, { cause: error });
 		}
 	}
 }
