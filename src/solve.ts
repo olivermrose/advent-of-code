@@ -60,7 +60,11 @@ async function run(day: string) {
 		solve((await import(path)).default);
 	} catch (error) {
 		if (isNodeError(error) && error.code === "ERR_MODULE_NOT_FOUND") {
-			console.error(`${year}, Day ${day} does not exist`);
+			if (error.message.includes("$input")) {
+				console.error(`Missing input file for ${year}, Day ${day}`);
+			} else {
+				console.error(`${year}, Day ${day} does not exist`);
+			}
 		} else {
 			throw new Error(`Error solving ${year}, Day ${day}`, { cause: error });
 		}
