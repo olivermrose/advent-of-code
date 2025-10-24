@@ -9,6 +9,7 @@
 	},
 	"scripts": {
 		"solve": "tsx --disable-warning=ExperimentalWarning src/solve.ts",
+		"download": "tsx --env-file=.env src/download.ts",
 		"style": "pnpm lint:fix && pnpm prettier",
 		"lint": "eslint .",
 		"lint:fix": "eslint . --fix",

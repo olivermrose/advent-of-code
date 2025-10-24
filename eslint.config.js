@@ -9,6 +9,7 @@ export default config({
 		"no-console": "off",
 		"no-eval": "off",
 		"no-labels": "off",
+		"antfu/no-top-level-await": "off",
 		"import/order": "off",
 		"jsonc/sort-keys": "off",
 		"ts/ban-ts-comment": "off",
